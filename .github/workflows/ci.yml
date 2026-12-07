@@ -19,9 +19,11 @@ jobs:
         node-version: [8.x, 10.x, 12.x, 14.x, 16.x]
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v2.8.0
+    - name: Verify actions.lock
+      uses: github/gh-actions-lock@verify/v0.5.1
     - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v2
+      uses: actions/setup-node@v2.5.2
       with:
         node-version: ${{ matrix.node-version }}
     - run: yarn install --frozen-lockfile --non-interactive
